@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= article ? "Edit Article" : "Add Article" %> - My Blog</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <%- include('partials/navbar', { user: user }) %>
+
+  <div class="container">
+    <div class="form-card">
+      <h2><%= article ? "Edit Article" : "Add New Article" %></h2>
+
+      <form action="<%= article ? '/articles/edit/' + article._id : '/articles/add' %>" method="POST">
+        <label for="title">Title</label>
+        <input type="text" id="title" name="title" value="<%= article ? article.title : '' %>" required>
+
+        <label for="content">Content</label>
+        <textarea id="content" name="content" rows="8" required><%= article ? article.content : '' %></textarea>
+
+        <button type="submit"><%= article ? "Update" : "Publish" %></button>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

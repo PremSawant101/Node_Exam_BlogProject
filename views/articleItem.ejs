@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= article.title %> - My Blog</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <%- include('partials/navbar', { user: user }) %>
+
+  <div class="container">
+    <div class="article-full">
+      <h2><%= article.title %></h2>
+      <p class="card-meta">By <%= article.author.username %></p>
+      <p><%= article.content %></p>
+    </div>
+
+    <div class="comments-section">
+      <h3>Comments</h3>
+
+      <% if (comments.length === 0) { %>
+        <p>No comments yet.</p>
+      <% } %>
+
+      <% comments.forEach(function(comment) { %>
+        <div class="comment-card">
+          <p><strong><%= comment.user.username %>:</strong> <%= comment.text %></p>
+          <% if (user && (user.id === comment.user._id.toString() || user.role === 'admin')) { %>
+            <form action="/comments/delete/<%= comment._id %>" method="POST" class="inline-form">
+              <button type="submit" class="btn-delete">Delete</button>
+            </form>
+          <% } %>
+        </div>
+      <% }) %>
+
+      <% if (user) { %>
+        <form action="/articles/<%= article._id %>/comments" method="POST" class="comment-form">
+          <label for="text">Add a comment</label>
+          <textarea id="text" name="text" rows="3" required></textarea>
+          <button type="submit">Post Comment</button>
+        </form>
+      <% } else { %>
+        <p><a href="/login">Login</a> to post a comment.</p>
+      <% } %>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,14 @@
+<nav class="navbar">
+  <div class="nav-brand">My Blog</div>
+  <div class="nav-links">
+    <a href="/articles">All Articles</a>
+    <% if (user) { %>
+      <a href="/articles/my-articles">My Articles</a>
+      <a href="/articles/add">Add Article</a>
+      <a href="/logout">Logout</a>
+    <% } else { %>
+      <a href="/login">Login</a>
+      <a href="/register">Register</a>
+    <% } %>
+  </div>
+</nav>

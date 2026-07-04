@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>All Articles - My Blog</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <%- include('partials/navbar', { user: user }) %>
+
+  <div class="container">
+    <h2>All Articles</h2>
+
+    <% if (articles.length === 0) { %>
+      <p>No articles yet.</p>
+    <% } %>
+
+    <div class="article-grid">
+      <% articles.forEach(function(article) { %>
+        <div class="card">
+          <h3><%= article.title %></h3>
+          <p class="card-meta">By <%= article.author.username %></p>
+          <p><%= article.content.substring(0, 100) %>...</p>
+          <a href="/articles/<%= article._id %>">Read More</a>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+
+</body>
+</html>

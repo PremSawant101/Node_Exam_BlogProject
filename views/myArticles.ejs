@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Articles - My Blog</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <%- include('partials/navbar', { user: user }) %>
+
+  <div class="container">
+    <h2>My Articles</h2>
+
+    <% if (articles.length === 0) { %>
+      <p>You haven't written any articles yet.</p>
+    <% } %>
+
+    <div class="article-grid">
+      <% articles.forEach(function(article) { %>
+        <div class="card">
+          <h3><%= article.title %></h3>
+          <p><%= article.content.substring(0, 100) %>...</p>
+          <div class="card-actions">
+            <a href="/articles/<%= article._id %>">View</a>
+            <a href="/articles/edit/<%= article._id %>">Edit</a>
+            <form action="/articles/delete/<%= article._id %>" method="POST" class="inline-form">
+              <button type="submit" class="btn-delete">Delete</button>
+            </form>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+
+</body>
+</html>
